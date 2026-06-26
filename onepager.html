@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-5.6 Sol 徹底解説 — Sol / Terra / Luna の全貌と選び方</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1C3461; --brand-deep:#16284A; --brand-soft:rgba(28,52,97,.08); --brand-line:rgba(28,52,97,.22);
+    --accent:#5BBCD4; --accent-deep:#2C7A93; --accent-soft:rgba(91,188,212,.16);
+    --bg:#F7FAFC; --paper:#FFFFFF; --ink:#1C3461; --ink-mid:#4A6080; --ink-sub:#8098B4; --line:rgba(28,52,97,.12);
+    --head:'Noto Sans JP';
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
+  .doc{max-width:880px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.10);overflow:hidden;}
+  /* hero */
+  .hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:50px 52px 44px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+  .hero .coin{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--accent);opacity:.15;top:-52px;right:-36px;}
+  .hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .hero .chan svg{width:50px;height:50px;}
+  .hero .chan b{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:17px;}
+  .hero .chan b small{display:block;font-size:11px;color:var(--ink-mid);font-weight:500;letter-spacing:.4px;}
+  .eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:13px;display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;}
+  .eyebrow::before{content:'▸';background:var(--accent);color:var(--ink);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+  h1{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.25;color:var(--ink);}
+  h1 .hl{color:var(--brand-deep);}
+  .hero p.sub{font-size:17px;color:var(--ink-mid);font-weight:700;margin-top:14px;max-width:660px;}
+  .meta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;}
+  .meta span{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13px;font-weight:700;color:var(--ink-mid);}
+  .meta span.k{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
+  /* toc */
+  .tocbar{background:var(--brand-soft);border-bottom:1px solid var(--line);padding:16px 52px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tocbar a{font-size:13px;font-weight:700;color:var(--brand-deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 13px;}
+  /* section */
+  section{padding:40px 52px;border-bottom:1px solid var(--line);}
+  .sec-h{display:flex;align-items:center;gap:13px;margin-bottom:22px;}
+  .sec-h .no{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--accent-deep);}
+  .sec-h h2{font-family:var(--head);font-weight:900;font-size:25px;color:var(--ink);}
+  p.body{font-size:16px;color:var(--ink);margin-bottom:12px;}
+  p.note{font-size:13px;color:var(--ink-mid);}
+  .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
+  /* TL;DR */
+  .tldr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+  .tldr .t{background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 15px;}
+  .tldr .t .k{font-family:var(--head);font-weight:900;color:var(--ink);font-size:13px;margin-bottom:6px;}
+  .tldr .t p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5;}
+  /* lists */
+  .bullets{list-style:none;} .bullets li{font-size:16px;font-weight:700;color:var(--ink);padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line);}
+  .bullets li::before{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);}
+  .checks{list-style:none;} .checks li{font-size:15px;color:var(--ink);padding:7px 0 7px 26px;position:relative;}
+  .checks li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .stat{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;text-align:center;}
+  .stat .n{font-family:var(--head);font-size:36px;font-weight:900;color:var(--brand-deep);line-height:1;} .stat .n small{font-size:16px;}
+  .stat .u{font-size:12px;color:var(--ink-sub);margin-top:4px;} .stat .l{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px;}
+  /* variant cards */
+  .vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+  .vcard{border-radius:13px;padding:20px 16px;}
+  .vcard.sol{background:rgba(28,52,97,.06);border:2px solid var(--brand-deep);}
+  .vcard.terra{background:rgba(91,188,212,.10);border:2px solid var(--accent-deep);}
+  .vcard.luna{background:#F0F6FA;border:2px solid #B0C8E0;}
+  .vcard .vname{font-family:var(--head);font-weight:900;font-size:22px;color:var(--ink);margin-bottom:4px;}
+  .vcard .vtag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;display:inline-block;margin-bottom:8px;}
+  .sol .vtag{background:var(--brand);color:#fff;} .terra .vtag{background:var(--accent-deep);color:#fff;} .luna .vtag{background:#B0C8E0;color:var(--ink);}
+  .vcard .vprice{font-family:var(--head);font-size:17px;font-weight:900;color:var(--brand-deep);margin-bottom:7px;}
+  .vcard ul{list-style:none;} .vcard li{font-size:12px;color:var(--ink-mid);padding:3px 0 3px 15px;position:relative;}
+  .vcard li::before{content:'▸';position:absolute;left:0;color:var(--accent-deep);}
+  /* flow */
+  .flow{display:flex;flex-direction:column;gap:10px;}
+  .flow-row{display:flex;align-items:center;gap:12px;}
+  .flow-q{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;color:var(--ink);}
+  .flow-a{width:170px;border-radius:10px;padding:11px 14px;text-align:center;font-family:var(--head);font-weight:900;font-size:15px;}
+  .flow-a.sol{background:rgba(28,52,97,.06);border:2px solid var(--brand-deep);color:var(--brand-deep);}
+  .flow-a.terra{background:rgba(91,188,212,.10);border:2px solid var(--accent-deep);color:var(--accent-deep);}
+  .flow-a.luna{background:#F0F6FA;border:2px solid #B0C8E0;color:var(--ink);}
+  /* map */
+  .map{list-style:none;}
+  .map li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);padding:10px 13px;margin-bottom:8px;background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;}
+  .map li .q{flex:1;} .map li .ar{color:var(--accent);font-weight:900;} .map li .a{flex:1.3;color:var(--brand-deep);font-weight:700;}
+  /* before/after */
+  .ba{display:flex;align-items:stretch;gap:12px;}
+  .ba .panel{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:16px;}
+  .ba .panel.after{border-color:var(--brand);border-width:2px;}
+  .ba .panel .tag{font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 10px;display:inline-block;margin-bottom:8px;}
+  .ba .panel.before .tag{background:var(--line);color:var(--ink-mid);} .ba .panel.after .tag{background:var(--brand);color:#fff;}
+  .ba .panel ul{list-style:none;} .ba .panel li{font-size:13px;color:var(--ink);padding:4px 0 4px 18px;position:relative;}
+  .ba .panel.before li::before{content:'×';position:absolute;left:0;color:var(--ink-sub);font-weight:900;}
+  .ba .panel.after li::before{content:'○';position:absolute;left:0;color:var(--brand);font-weight:900;}
+  .ba .mid{color:var(--accent);font-size:26px;font-weight:900;display:flex;align-items:center;}
+  /* table */
+  table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;}
+  table.cmp th,table.cmp td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);}
+  table.cmp thead th{background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;font-size:13px;}
+  table.cmp thead th:first-child{background:var(--brand-deep);}
+  table.cmp tbody tr:last-child td{border-bottom:none;} table.cmp td:first-child{font-weight:700;}
+  table.cmp .yes{color:var(--brand-deep);font-weight:900;}
+  /* faq */
+  .faq .qa{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:8px;}
+  .faq .qa .q{font-family:var(--head);font-weight:900;font-size:14px;color:var(--brand-deep);}
+  .faq .qa .q::before{content:'Q. ';color:var(--accent-deep);}
+  .faq .qa .a{font-size:13px;color:var(--ink-mid);margin-top:4px;}
+  .faq .qa .a::before{content:'A. ';color:var(--ink);font-weight:700;}
+  /* note-box */
+  .note-box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:16px 20px;margin-top:16px;}
+  .note-box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:15px;margin-bottom:7px;}
+  .note-box ul{margin-left:16px;font-size:13px;color:var(--ink);} .note-box li{margin-bottom:4px;}
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 60%,var(--accent-deep) 100%);padding:44px 52px;text-align:center;}
+  .cta h2{font-family:var(--head);font-weight:900;font-size:28px;color:#fff;margin-bottom:14px;}
+  .cta p{font-size:16px;color:rgba(255,255,255,.8);margin-bottom:22px;}
+  .cta a{display:inline-block;background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:16px;border-radius:999px;padding:14px 34px;text-decoration:none;}
+  /* footer */
+  footer{padding:24px 52px;background:var(--brand-soft);border-top:1px solid var(--line);}
+  footer p{font-size:12px;color:var(--ink-sub);margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="doc">
+
+<!-- ヒーロー -->
+<div class="hero"><div class="coin"></div>
+  <div class="chan">
+    <svg viewBox="0 0 406 93" style="color:var(--brand);height:30px;width:auto;">
+      <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
+      <path d="M18.2397 52.7235L24.2772 47.5817L57.8911 88.0582L48.3318 88.0582L18.2397 52.7235Z" fill="#5BBCD4"/>
+      <path d="M34.8933 49.5514L40.9308 44.4096L77.2278 88.0366L67.4075 88.0262L34.8933 49.5514Z" fill="#5BBCD4"/>
+      <rect x="57.1908" y="2.92276" width="7.93029" height="83.5485" transform="rotate(42.3764 57.1908 2.92276)" fill="currentColor"/>
+      <rect x="59.4772" width="7.93029" height="22.2048" fill="currentColor"/>
+      <rect x="44.4096" y="7.9303" width="7.93029" height="22.9978" transform="rotate(-90 44.4096 7.9303)" fill="currentColor"/>
+      <path d="M110.882 61.3999L110.204 47.3281L135.413 20.7649H148.958L126.233 45.2211L119.46 52.4451L110.882 61.3999ZM99.9703 73.4399V20.7649H112.086V73.4399H99.9703ZM136.015 73.4399L117.278 50.4886L125.254 41.8349L150.237 73.4399H136.015Z" fill="currentColor"/>
+    </svg>
+    <b>AIエージェント / Kawaru<small>2026年6月版</small></b>
+  </div>
+  <p class="eyebrow">徹底解説リサーチノート</p>
+  <h1><span class="hl">GPT-5.6 Sol</span> 徹底解説<br>Sol / Terra / Luna の全貌と選び方</h1>
+  <p class="sub">OpenAIが3バリアント同時投入——どれを選べばいいのか、全部整理します</p>
+  <div class="meta">
+    <span class="k">✅ 公式System Card確認済み</span>
+    <span>2026年6月26日発表</span>
+    <span>限定プレビュー中</span>
+    <span>スライド20枚版あり</span>
+  </div>
+</div>
+
+<!-- TOCバー -->
+<div class="tocbar">
+  <a href="#tldr">TL;DR</a>
+  <a href="#variants">3バリアント</a>
+  <a href="#features">3本柱</a>
+  <a href="#bench">ベンチ</a>
+  <a href="#price">料金</a>
+  <a href="#howto">使い方</a>
+  <a href="#safety">安全・政府</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<!-- TL;DR -->
+<section id="tldr">
+  <div class="sec-h"><div class="no">→</div><h2>TL;DR（3行で結論）</h2></div>
+  <div class="tldr">
+    <div class="t"><div class="k">POINT 1</div><p>GPT-5.6は<span class="hl">3バリアント構成</span>。Sol（性能）・Terra（バランス）・Luna（速度）から選ぶ ✅</p></div>
+    <div class="t"><div class="k">POINT 2</div><p>TerminalBench 2.1でSolが<span class="hl">88.8%</span>、Sol Ultraが<span class="hl">91.9%</span>。エージェントタスクで最高水準 ✅</p></div>
+    <div class="t"><div class="k">POINT 3</div><p>現在は<span class="hl">限定プレビュー</span>のみ。一般公開は「数週間以内」予定 🔶</p></div>
+  </div>
+</section>
+
+<!-- 3バリアント -->
+<section id="variants">
+  <div class="sec-h"><div class="no">1</div><h2>Sol / Terra / Luna — 3バリアントの全体像</h2></div>
+  <p class="body">2026年6月26日発表。GPT-5.6最大の変化は「1モデル → 3バリアント体制」。用途・コスト・速度で使い分ける。</p>
+  <div class="vcards" style="margin-top:16px;">
+    <div class="vcard sol">
+      <div class="vname">☀️ Sol</div>
+      <div class="vtag">フラッグシップ（最高性能）</div>
+      <div class="vprice">$5 入力 / $30 出力</div>
+      <ul>
+        <li>複雑な推論・長時間エージェント</li>
+        <li>セキュリティ研究・科学分析</li>
+        <li>max reasoning / ultra mode搭載</li>
+      </ul>
+    </div>
+    <div class="vcard terra">
+      <div class="vname">🌍 Terra</div>
+      <div class="vtag">バランス型（実務の主役）</div>
+      <div class="vprice">$2.50 入力 / $15 出力</div>
+      <ul>
+        <li>大量業務処理・顧客対応</li>
+        <li>文書分析・社内ツール連携</li>
+        <li>品質とコストの最良バランス</li>
+      </ul>
+    </div>
+    <div class="vcard luna">
+      <div class="vname">🌙 Luna</div>
+      <div class="vtag">高速・低コスト</div>
+      <div class="vprice">$1 入力 / $6 出力</div>
+      <ul>
+        <li>要約・大量分類・チャットbot</li>
+        <li>リアルタイム応答</li>
+        <li>Solの1/5以下のコスト</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3本柱 -->
+<section id="features">
+  <div class="sec-h"><div class="no">2</div><h2>何が新しいのか — 3本柱</h2></div>
+
+  <p style="font-family:var(--head);font-weight:900;font-size:16px;color:var(--brand-deep);margin-bottom:10px;">柱1：long-horizon agentic tasks（長時間エージェントタスク）対応 ✅</p>
+  <div class="ba" style="margin-bottom:20px;">
+    <div class="panel before">
+      <span class="tag">GPT-5.5まで</span>
+      <ul>
+        <li>短時間・単発タスクは得意</li>
+        <li>数十ステップで途中停止</li>
+        <li>人間が中継する必要あり</li>
+      </ul>
+    </div>
+    <div class="mid">→</div>
+    <div class="panel after">
+      <span class="tag">GPT-5.6 Sol ultra</span>
+      <ul>
+        <li>複数サブエージェントが並行処理</li>
+        <li>一度指示するだけで完遂</li>
+        <li>途中確認なしで最後まで</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="font-family:var(--head);font-weight:900;font-size:16px;color:var(--brand-deep);margin-bottom:10px;">柱2：新キャッシュプロトコル ✅</p>
+  <div class="stats" style="margin-bottom:20px;">
+    <div class="stat"><div class="n">90<small>%</small></div><div class="u">オフ</div><div class="l">キャッシュ読み込み割引</div></div>
+    <div class="stat"><div class="n">30<small>分</small></div><div class="u">保証</div><div class="l">最低キャッシュ有効期間</div></div>
+    <div class="stat"><div class="n">1.25<small>×</small></div><div class="u">初回のみ</div><div class="l">書き込みコスト</div></div>
+  </div>
+  <p class="body">同じ設定文書を毎日大量送信するなら → 最初の1回だけフル料金、残りは<span class="hl">10分の1</span>のコスト。</p>
+
+  <p style="font-family:var(--head);font-weight:900;font-size:16px;color:var(--brand-deep);margin:20px 0 10px;">柱3：大規模安全評価 ✅</p>
+  <ul class="checks">
+    <li>自動レッドチーミングにA100e GPU 70万時間以上投入</li>
+    <li>センシティブドメイン特化の新設アクティベーション分類器</li>
+    <li>HealthBench Professional：GPT-5リリース以来最大の改善</li>
+    <li>メンタルヘルスポリシー違反：約40%削減</li>
+  </ul>
+</section>
+
+<!-- ベンチマーク -->
+<section id="bench">
+  <div class="sec-h"><div class="no">3</div><h2>ベンチマーク比較</h2></div>
+  <table class="cmp">
+    <thead>
+      <tr><th>モデル</th><th>TerminalBench 2.1</th><th>HealthBench Pro</th><th>位置づけ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GPT-5.6 Sol Ultra</td><td class="yes">91.9% ✅</td><td class="yes">最大改善 ✅</td><td>最高性能</td></tr>
+      <tr><td>GPT-5.6 Sol</td><td class="yes">88.8% ✅</td><td>—</td><td>フラッグシップ</td></tr>
+      <tr><td>Claude Mythos</td><td>同等水準（比較対象）✅</td><td>—</td><td>競合最高峰</td></tr>
+      <tr><td>GPT-5.5</td><td>Solより大幅下 🔶</td><td>比較ベース</td><td>旧世代</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 料金と選び方 -->
+<section id="price">
+  <div class="sec-h"><div class="no">4</div><h2>料金と選び方</h2></div>
+  <table class="cmp" style="margin-bottom:20px;">
+    <thead>
+      <tr><th>バリアント</th><th>入力</th><th>出力</th><th>キャッシュ読み込み</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>☀️ Sol</td><td>$5</td><td>$30</td><td>$0.50（90%オフ）</td></tr>
+      <tr><td>🌍 Terra</td><td>$2.50</td><td>$15</td><td>$0.25</td></tr>
+      <tr><td>🌙 Luna</td><td>$1</td><td>$6</td><td>$0.10</td></tr>
+    </tbody>
+  </table>
+  <p style="font-family:var(--head);font-weight:900;font-size:15px;color:var(--brand-deep);margin-bottom:10px;">どれを選ぶ？</p>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-q">タスクが複雑で多段階？</div>
+      <div style="color:var(--accent);font-weight:900;padding:0 8px;">→</div>
+      <div class="flow-a sol">☀️ Sol</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-q">大量処理 or 実務の主軸にしたい？</div>
+      <div style="color:var(--accent);font-weight:900;padding:0 8px;">→</div>
+      <div class="flow-a terra">🌍 Terra</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-q">速さ優先 or とにかくコストを下げたい？</div>
+      <div style="color:var(--accent);font-weight:900;padding:0 8px;">→</div>
+      <div class="flow-a luna">🌙 Luna</div>
+    </div>
+  </div>
+</section>
+
+<!-- 使い方 -->
+<section id="howto">
+  <div class="sec-h"><div class="no">5</div><h2>使い方（初心者向け）</h2></div>
+  <ul class="map">
+    <li><span class="q">難しい企画を深く考えたい</span><span class="ar">→</span><span class="a">Sol + max reasoning mode</span></li>
+    <li><span class="q">毎日のレポートを自動作成</span><span class="ar">→</span><span class="a">Terra + キャッシュ（90%オフ）</span></li>
+    <li><span class="q">大量のメールを素早く分類</span><span class="ar">→</span><span class="a">Lunaで高速処理</span></li>
+    <li><span class="q">長い作業をAIに丸ごと任せたい</span><span class="ar">→</span><span class="a">Sol ultra modeで完遂</span></li>
+  </ul>
+  <p class="note" style="margin-top:14px;">⚠️ モデルIDは公式一般公開後に確認が必要。現在は限定プレビュー中。</p>
+</section>
+
+<!-- 安全・政府 -->
+<section id="safety">
+  <div class="sec-h"><div class="no">6</div><h2>なぜ限定公開？ — 安全・政府の話</h2></div>
+  <ul class="bullets">
+    <li>米政府の要請で「段階的ロールアウト」。OpenAIは「通常あるべき姿ではない」と声明 ✅</li>
+    <li>サイバーセキュリティ：脆弱性発見・エクスプロイト部品生成が可能（Critical閾値には未達）✅</li>
+    <li>生物・化学：3バリアント全てがHigh capability。4評価中3つで閾値超過 ✅</li>
+    <li>現在は約20の限定プレビューパートナー組織のみ。一般公開は数週間以内予定 🔶</li>
+  </ul>
+  <div class="note-box">
+    <h3>ChatGPT・Codexへの統合予定</h3>
+    <ul>
+      <li>ChatGPT：Plus・Team・Enterpriseから順次展開（予定 🔶）</li>
+      <li>Codex：Solのコーディング性能 × ultra modeで大規模コードベース対応 ✅</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="sec-h"><div class="no">7</div><h2>よくある疑問 FAQ</h2></div>
+  <div class="faq">
+    <div class="qa">
+      <p class="q">GPT-5.5と最大の違いは？</p>
+      <p class="a">「1モデル → 3バリアント体制」への移行と、長時間エージェント対応（ultra mode）が最大の変化。 ✅</p>
+    </div>
+    <div class="qa">
+      <p class="q">今すぐ試せる？</p>
+      <p class="a">2026年6月27日現在は限定プレビューのみ。一般公開は数週間以内の予定（🔶）。</p>
+    </div>
+    <div class="qa">
+      <p class="q">コストを抑えたい場合は？</p>
+      <p class="a">Lunaはトークン単価がSolの1/5以下。キャッシュ（90%オフ）と組み合わせると大幅削減可能。 ✅</p>
+    </div>
+    <div class="qa">
+      <p class="q">Claude Mythosとどっちが強い？</p>
+      <p class="a">TerminalBench 2.1ではSol Ultraが91.9%と最高水準。タスクで得意不得意は変わるので実用比較を推奨。 🔶</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>動画でもっと詳しく解説中</h2>
+  <p>GPT-5.6の選び方・使い方を図解でわかりやすく説明しています</p>
+  <a href="https://www.youtube.com/@kawaru_ai">AIエージェント / Kawaru チャンネルを見る</a>
+</div>
+
+<!-- フッター -->
+<footer>
+  <p>出典：OpenAI Deployment Safety Hub（deploymentsafety.openai.com/gpt-5-6-preview）/ VentureBeat / TechCrunch / OfficeChai / MarkTechPost / Axios / 9to5Mac</p>
+  <p style="margin-top:6px;">✅公式確認済み　🔶一次情報あり（要公式確認）　⚠️未確認情報</p>
+  <p style="margin-top:6px;">本資料は公開情報をまとめた非公式リサーチノートです。最新情報は openai.com でご確認ください。</p>
+</footer>
+
+</div>
+</body>
+</html>
